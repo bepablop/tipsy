@@ -1,0 +1,103 @@
+{
+  "format_version": 1,
+  "version": 2,
+  "fields": {
+    "units": {
+      "label": "Units",
+      "description": "Body weight and drink sizes.",
+      "type": "enum",
+      "default": "metric",
+      "options": [
+        {
+          "value": "metric",
+          "label": "Metric: kg, ml"
+        },
+        {
+          "value": "us",
+          "label": "US: lb, fl oz"
+        }
+      ]
+    },
+    "show_as": {
+      "label": "Show the level as",
+      "type": "enum",
+      "default": "permille",
+      "options": [
+        {
+          "value": "permille",
+          "label": "Per mille, 0.5 (most of Europe)"
+        },
+        {
+          "value": "percent",
+          "label": "Percent BAC, 0.05 (US)"
+        },
+        {
+          "value": "mg",
+          "label": "mg per 100 ml, 50 (UK)"
+        }
+      ]
+    },
+    "weight": {
+      "label": "Body weight",
+      "description": "In kg, or in lb with US units.",
+      "type": "integer",
+      "default": 70,
+      "min": 30,
+      "max": 500,
+      "step": 1
+    },
+    "sex": {
+      "label": "Sex",
+      "description": "Only for the formula: on average, the same drink gives a woman's body a higher level. Prefer not to say: the bar uses the average of the two.",
+      "type": "enum",
+      "default": "average",
+      "options": [
+        {
+          "value": "male",
+          "label": "Male"
+        },
+        {
+          "value": "female",
+          "label": "Female"
+        },
+        {
+          "value": "average",
+          "label": "Prefer not to say"
+        }
+      ]
+    },
+    "time_as": {
+      "label": "Show when you are under the limit as",
+      "type": "enum",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Time left, ~1:35"
+        },
+        {
+          "value": "clock24",
+          "label": "Clock, 24-hour, ~23:40"
+        },
+        {
+          "value": "clock12",
+          "label": "Clock, 12-hour, ~11:40p"
+        }
+      ]
+    },
+    "limit": {
+      "label": "Limit, mg per 100 ml",
+      "description": "The bar beeps when the level drops below it. 0.5 per mille or 0.05% is 50; 0.08% is 80; 0.2 per mille is 20.",
+      "type": "integer",
+      "default": 20,
+      "min": 0,
+      "max": 300,
+      "step": 5
+    },
+    "sound": {
+      "label": "Beep when under the limit",
+      "type": "boolean",
+      "default": true
+    }
+  }
+}
