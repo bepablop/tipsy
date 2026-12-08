@@ -6,7 +6,6 @@ const WHITE = "#FFFFFFFF";
 const DIM = "#777777FF";
 const GREY = "#AAAAAAFF";
 const GREEN = "#30D060FF";
-const AMBER = "#FFB000FF";
 const RED = "#FF4030FF";
 const YELLOW = "#FFE030FF";
 /** The "+1" after a drink: white, then green, fading out as it rises. */
@@ -61,31 +60,27 @@ export type Status = {
   exceeded: boolean;
 };
 
-function stateColor(s: Status): string {
-  return s.state === "over" ? AMBER : s.state === "under" ? GREEN : DIM;
-}
-
 /** The level big on the left, the way it is going and the time to the limit on the right. */
 export function mainScreen(s: Status): Element[] {
-  const color = stateColor(s);
   // Large digits are 7 px apart, the point 3.
   let w = 0;
   for (const c of s.level) w += c === "." ? 3 : 7;
   const ux = 1 + w + 2;
-  // At or under the limit, everything is green; still 0 but on its way up, yellow.
-  const fine = !s.exceeded;
-  const coming = s.rising && Number(s.level) === 0;
-  const ok = coming ? YELLOW : GREEN;
-  const out: Element[] = [text("level", 1, 1, s.level, "large", fine ? ok : WHITE)];
-  if (s.unit === "o/oo") out.push(...permille(ux, 6, fine ? ok : GREY));
-  else out.push(text("unit", ux, 6, s.unit, "small", fine ? ok : DIM));
-  const trend = s.state === "zero" ? "sober" : s.rising ? "rising" : "falling";
-  out.push(right(text("trend", 71, 1, trend, "tiny", fine ? ok : s.rising ? AMBER : GREY)));
-  out.push(right(text("until", 71, 8, s.front ? s.front : s.state === "zero" ? "" : "under", "tiny", fine ? ok : color)));
-  // A thin line along the bottom: full is the limit, red past it.
+  // Sober: all green. Above 0 the level is white, yellow over the limit; the unit and the time are grey;
+  // "rising" is yellow, "falling" grey.
+  const sober = s.state === "zero";
+  const levelColor = sober ? GREEN : s.exceeded ? YELLOW : WHITE;
+  const out: Element[] = [text("level", 1, 1, s.level, "large", levelColor)];
+  if (s.unit === "o/oo") out.push(...permille(ux, 6, sober ? GREEN : GREY));
+  else out.push(text("unit", ux, 6, s.unit, "small", sober ? GREEN : GREY));
+  const trend = sober ? "sober" : s.rising ? "rising" : "falling";
+  out.push(right(text("trend", 71, 1, trend, "tiny", sober ? GREEN : s.rising ? YELLOW : GREY)));
+  out.push(right(text("until", 71, 8, s.front ? s.front : sober ? "" : "under", "tiny", GREY)));
+  // A thin line along the bottom, full at the limit: green under it, yellow over it, red over it and rising.
   const fill = Math.min(72, Math.round(72 * Math.min(1, s.share)));
+  const barColor = s.exceeded ? (s.rising ? RED : YELLOW) : GREEN;
   out.push(rect("track", 0, 15, 72, 1, "#222222FF"));
-  if (fill > 0) out.push({ ...rect("fill", 0, 15, fill, 1, s.share >= 1 ? (s.share >= 2 ? RED : AMBER) : GREEN), z_index: 2 });
+  if (fill > 0) out.push({ ...rect("fill", 0, 15, fill, 1, barColor), z_index: 2 });
   return out;
 }
 
@@ -99,7 +94,7 @@ const DRINK_COLORS: Record<string, string> = {
   Gin: "#9FE3C8FF",
   Rum: "#C8783CFF",
   Tequila: "#E8D85AFF",
-  Jager: "#7FB040FF",
+  Liqueur: "#7FB040FF",
   Shot: "#FF6A5AFF",
   Cocktail: "#FF6EC0FF",
   Spritz: "#FF7A20FF",

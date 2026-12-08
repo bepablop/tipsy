@@ -41,7 +41,7 @@ const USUAL: [string, number, number, number][] = [
   ["Gin", 40, 1.5, 40],
   ["Rum", 40, 1.5, 40],
   ["Tequila", 40, 1.5, 38],
-  ["Jager", 20, 1, 35],
+  ["Liqueur", 20, 1, 35],
   ["Shot", 40, 1.5, 40],
   ["Cocktail", 150, 5, 14],
   ["Spritz", 200, 7, 8],
